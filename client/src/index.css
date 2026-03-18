@@ -1,0 +1,189 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+  
+  /* Custom animations */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes slideIn {
+    from {
+      opacity: 0;
+      transform: translateX(-30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.9);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  
+  @keyframes pulse {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.7;
+    }
+  }
+  
+  @keyframes shimmer {
+    0% {
+      background-position: -1000px 0;
+    }
+    100% {
+      background-position: 1000px 0;
+    }
+  }
+}
+
+@layer components {
+  .btn {
+    @apply px-4 py-2 rounded-lg font-medium transition-all duration-300 transform hover:scale-105 active:scale-95;
+  }
+  
+  .btn-primary {
+    @apply bg-primary-600 text-white hover:bg-primary-700 hover:shadow-lg;
+  }
+  
+  .btn-secondary {
+    @apply bg-gray-200 text-gray-800 hover:bg-gray-300 hover:shadow-md;
+  }
+  
+  .card {
+    @apply bg-white rounded-lg shadow-md p-6;
+  }
+  
+  .sidebar {
+    @apply bg-gray-900 text-white w-64 h-screen p-4 transition-all duration-300;
+  }
+  
+  .sidebar-item {
+    @apply block px-4 py-2 rounded-lg hover:bg-gray-800 transition-all duration-200 transform hover:translate-x-2;
+  }
+  
+  /* Page transitions */
+  .animate-fadeIn {
+    animation: fadeIn 0.5s ease-out;
+  }
+  
+  .animate-slideIn {
+    animation: slideIn 0.4s ease-out;
+  }
+  
+  .animate-scaleIn {
+    animation: scaleIn 0.3s ease-out;
+  }
+  
+  .animate-pulse {
+    animation: pulse 2s infinite;
+  }
+  
+  /* Component transitions */
+/* Component transitions */
+.custom-transition-colors {
+  @apply transition-colors duration-200 ease-in-out;
+}
+
+.custom-transition-transform {
+  @apply transition-transform duration-200 ease-in-out;
+}
+  
+  /* Interactive elements */
+  .hover-lift {
+    @apply transition-all duration-300 hover:shadow-xl hover:-translate-y-2;
+  }
+  
+  .hover-glow {
+    @apply transition-all duration-300 hover:shadow-2xl hover:shadow-primary-500/25;
+  }
+  
+  .hover-scale {
+    @apply transition-transform duration-200 hover:scale-105;
+  }
+  
+  /* Loading states */
+  .loading-shimmer {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 1000px 100%;
+    animation: shimmer 2s infinite;
+  }
+  
+  /* Form elements */
+  .form-input {
+    @apply w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all duration-200;
+  }
+  
+  .form-input:focus {
+    @apply transform scale-105 shadow-lg;
+  }
+  
+  /* Modal transitions */
+  .modal-backdrop {
+    @apply fixed inset-0 bg-black bg-opacity-50 transition-opacity duration-300;
+  }
+  
+  .modal-content {
+    @apply bg-white rounded-lg shadow-2xl transition-all duration-300 transform scale-95 opacity-0;
+  }
+  
+  .modal-content.show {
+    @apply transform scale-100 opacity-100;
+  }
+  
+  /* Tab transitions */
+  .tab-button {
+    @apply px-4 py-2 rounded-lg font-medium transition-all duration-200 hover:scale-105;
+  }
+  
+  .tab-button.active {
+    @apply bg-primary-600 text-white transform scale-105 shadow-lg;
+  }
+  
+  /* Table row transitions */
+  .table-row {
+    @apply transition-all duration-200 hover:bg-gray-50 hover:shadow-md;
+  }
+  
+  /* Search input transitions */
+  .search-input {
+    @apply transition-all duration-300 focus:shadow-lg focus:scale-105;
+  }
+  
+  /* Badge transitions */
+  .badge {
+    @apply inline-flex items-center px-2 py-1 rounded-full text-xs font-medium transition-all duration-200 hover:scale-110;
+  }
+  
+  /* Card grid transitions */
+  .card-grid {
+    @apply grid gap-6;
+  }
+  
+  .card-grid-item {
+    @apply transition-all duration-300 hover:z-10;
+  }
+}
